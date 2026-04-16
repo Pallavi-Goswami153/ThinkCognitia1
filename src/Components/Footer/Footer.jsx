@@ -1,15 +1,11 @@
+import "./Footer.css";
+
 const Footer = () => {
-    return (
-      <div
-        style={{
-          textAlign: "center",
-          marginBottom: 10,
-        }}
-      >
-        <p>All rights reserved &copy; 2026</p>
-      </div>
-    );
-  };
-  
-  export default Footer;
-  
+  return (
+    <footer className="footer">
+      <p>All rights reserved © {new Date().getFullYear()} ThinkCognitia</p>
+    </footer>
+  );
+};
+
+export default Footer;

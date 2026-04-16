@@ -1,7 +1,8 @@
 import axios from "axios";
 import { useState } from "react";
 import { BrowserRouter, Route, Switch } from "react-router-dom";
-// import "./App.css";
+import { normalizeTriviaResults } from "./utils/normalizeTriviaResults";
+import "./App.css";
 import Footer from "./Components/Footer/Footer";
 import Header from "./Components/Header/Header";
 import Home from "./Pages/Home/Home";
@@ -20,37 +21,42 @@ function App() {
       }${difficulty && `&difficulty=${difficulty}`}&type=multiple`
     );
 
-    setQuestions(data.results);
-    return data.results;
+    const normalized = normalizeTriviaResults(data.results);
+    setQuestions(normalized);
+    return normalized;
   };
 
   return (
     <BrowserRouter>
-      <div className="app" style={{ backgroundImage: 'url("/ques1.png")' }}>
-        <Header />
-        <Switch>
-          <Route path="/" exact>
-            <Home
-              name={name}
-              setName={setName}
-              fetchQuestions={fetchQuestions}
-            />
-          </Route>
-          <Route path="/iq-assessment">
-            <IQAssessment
-              name={name}
-              questions={questions}
-              score={score}
-              setScore={setScore}
-              setQuestions={setQuestions}
-            />
-          </Route>
-          <Route path="/result">
-            <Result name={name} score={score} />
-          </Route>
-        </Switch>
+      <div className="layout">
+        <div className="app">
+          <Header />
+          <main className="app__main">
+            <Switch>
+              <Route path="/" exact>
+                <Home
+                  name={name}
+                  setName={setName}
+                  fetchQuestions={fetchQuestions}
+                />
+              </Route>
+              <Route path="/iq-assessment">
+                <IQAssessment
+                  name={name}
+                  questions={questions}
+                  score={score}
+                  setScore={setScore}
+                  setQuestions={setQuestions}
+                />
+              </Route>
+              <Route path="/result">
+                <Result name={name} score={score} />
+              </Route>
+            </Switch>
+          </main>
+        </div>
+        <Footer />
       </div>
-      <Footer />
     </BrowserRouter>
   );
 }

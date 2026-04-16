@@ -23,13 +23,13 @@ const IQAssessment = ({ name, questions, score, setScore, setQuestions }) => {
 
   return (
     <div className="iq-assessment">
-      <span className="subtitle">Welcome, {name}</span>
+      <span className="subtitle">{name}, we’re calculating your IQ</span>
 
       {questions ? (
         <>
           <div className="iq-assessment-meta">
             <span>{questions[currQues].category}</span>
-            <span>Correct responses: {score}</span>
+            <span>Factored into your IQ so far: {score} / 10</span>
           </div>
           <Question
             currQues={currQues}
@@ -43,12 +43,10 @@ const IQAssessment = ({ name, questions, score, setScore, setQuestions }) => {
           />
         </>
       ) : (
-        <CircularProgress
-          style={{ margin: 100 }}
-          color="inherit"
-          size={150}
-          thickness={1}
-        />
+        <div className="iq-assessment__loading">
+          <CircularProgress color="primary" size={56} thickness={4} />
+          <span>Getting your IQ items ready…</span>
+        </div>
       )}
     </div>
   );

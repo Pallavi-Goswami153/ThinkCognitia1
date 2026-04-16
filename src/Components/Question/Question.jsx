@@ -1,6 +1,6 @@
 import { Button } from "@mui/material";
 import { useState } from "react";
-import { useHistory } from "react-router-dom";
+import { Link, useHistory } from "react-router-dom";
 import "./Question.css";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 
@@ -37,7 +37,7 @@ const Question = ({
     } else if (selected) {
       setCurrQues(currQues + 1);
       setSelected();
-    } else setError("Please select an option first");
+    } else setError("Pick an answer so we can keep calculating your IQ.");
   };
 
   const handleQuit = () => {
@@ -47,16 +47,19 @@ const Question = ({
 
   return (
     <div className="question">
-      <h1>Item {currQues + 1} :</h1>
+      <p className="question__progress">
+        {currQues + 1} of {questions.length} toward your IQ
+      </p>
 
       <div className="singleQuestion">
-        <h2>{questions[currQues].question}</h2>
+        <h2 className="question__prompt">{questions[currQues].question}</h2>
+        {error && <ErrorMessage>{error}</ErrorMessage>}
         <div className="options">
-          {error && <ErrorMessage>{error}</ErrorMessage>}
           {options &&
             options.map((i) => (
               <button
-                className={`singleOption  ${selected && handleSelect(i)}`}
+                type="button"
+                className={`singleOption ${selected && handleSelect(i)}`}
                 key={i}
                 onClick={() => handleCheck(i)}
                 disabled={selected}
@@ -67,23 +70,30 @@ const Question = ({
         </div>
         <div className="controls">
           <Button
-            variant="contained"
-            color="secondary"
+            component={Link}
+            to="/"
+            variant="outlined"
+            color="inherit"
             size="large"
-            style={{ width: 185 }}
-            href="/"
             onClick={() => handleQuit()}
+            sx={{
+              borderColor: "rgba(148, 163, 184, 0.6)",
+              color: "var(--text-h)",
+              "&:hover": {
+                borderColor: "var(--accent)",
+                backgroundColor: "var(--accent-soft)",
+              },
+            }}
           >
-            Quit
+            Stop
           </Button>
           <Button
             variant="contained"
             color="primary"
             size="large"
-            style={{ width: 185 }}
             onClick={handleNext}
           >
-            {currQues > 20 ? "Submit" : "Next item"}
+            {currQues > 8 ? "Show my IQ" : "Next"}
           </Button>
         </div>
       </div>

@@ -23,15 +23,13 @@ const Quiz = ({ name, questions, score, setScore, setQuestions }) => {
 
   return (
     <div className="quiz">
-      <span className="subtitle">Welcome, {name}</span>
+      <span className="subtitle">{name}, we’re calculating your IQ</span>
 
       {questions ? (
         <>
           <div className="quizInfo">
             <span>{questions[currQues].category}</span>
-            <span>
-              Score : {score}
-            </span>
+            <span>Factored into your IQ so far: {score} / 10</span>
           </div>
           <Question
             currQues={currQues}

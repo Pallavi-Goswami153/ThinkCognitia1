@@ -1,61 +1,117 @@
 .question {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .singleQuestion {
-    width: 95%;
-    min-height: 350px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    border: 5px solid grey;
-    padding: 20px;
-    margin-top: 10px;
-  }
-  
-  .options {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    flex: 1;
-    align-items: center;
-    justify-content: space-around;
-    margin: 10px;
-  }
-  
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 8px 0 24px;
+}
+
+.question__progress {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.singleQuestion {
+  width: 100%;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding: clamp(20px, 4vw, 28px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.question__prompt {
+  margin: 0;
+  text-align: center;
+  color: var(--text-h);
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.4vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.options {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.singleOption {
+  flex: 1 1 calc(50% - 12px);
+  min-height: 52px;
+  padding: 14px 18px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-h);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, border-color 0.15s ease,
+    box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.singleOption:hover:not(:disabled) {
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.15);
+  transform: translateY(-1px);
+}
+
+.singleOption:disabled {
+  cursor: default;
+  opacity: 0.95;
+}
+
+@media (max-width: 560px) {
   .singleOption {
-    width: 46%;
-    height: 50px;
-    padding: 15px 20px;
-    margin: 10px;
-    box-shadow: 0 0 2px black;
+    flex: 1 1 100%;
   }
-  
-  @media (max-width: 614px) {
-    .singleOption {
-      width: 100%;
-    }
-  }
-  
-  .controls {
-    display: flex;
-    width: 100%;
-    justify-content: space-around;
-  }
-  
-  .select {
-    background-color: rgb(7, 207, 0);
-    color: white;
-    box-shadow: 0 0 1px black;
-  }
-  
-  .wrong {
-    background-color: rgb(233, 0, 0);
-    color: white;
-    box-shadow: 0 0 1px black;
-  }
-  
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.controls .MuiButton-root {
+  min-width: min(160px, 42vw);
+}
+
+.select {
+  background: linear-gradient(135deg, var(--success), #047857) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.35);
+}
+
+.wrong {
+  background: linear-gradient(135deg, var(--danger), #b91c1c) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+}

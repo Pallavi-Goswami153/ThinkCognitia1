@@ -1,45 +1,90 @@
 .content {
-    display: flex;
-    justify-content: space-around;
-  }
-  
-  .settings {
-    width: 45%;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 48px);
+  flex: 1;
+  padding-bottom: 8px;
+}
+
+.settings {
+  flex: 1 1 340px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.home-card {
+  width: 100%;
+  padding: clamp(24px, 4vw, 36px);
+  border-radius: var(--radius);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.home-card__title {
+  display: block;
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.home-card__hint {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.banner {
+  flex: 1 1 280px;
+  max-width: 420px;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 32px rgba(15, 23, 42, 0.2));
+}
+
+@media (max-width: 860px) {
+  .content {
+    flex-direction: column-reverse;
     align-items: center;
-    font-family: "Poppins", sans-serif;
-    font-weight: 300;
   }
-  
-  .banner {
-    width: 55%;
-    align-self: center;
-    padding: 8px;
-  }
-  
-  @media (max-width: 800px) {
-    .content {
-      flex-direction: column-reverse;
-      align-items: center;
-    }
-    .banner {
-      width: 85%;
-      padding: 0;
-      padding-top: 20px;
-    }
-    .settings {
-      width: 100%;
-    }
-  }
-  
-  .settings__select {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
+
+  .settings {
+    max-width: 520px;
     width: 100%;
-    flex: 0.8;
-    justify-content: space-evenly;
   }
-  
+
+  .banner {
+    max-width: min(400px, 92%);
+  }
+}
+
+.settings__select {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.settings__select .MuiTextField-root {
+  margin-bottom: 4px !important;
+}
+
+.settings__select .MuiButton-root {
+  margin-top: 12px;
+  align-self: center;
+  min-width: 220px;
+}
